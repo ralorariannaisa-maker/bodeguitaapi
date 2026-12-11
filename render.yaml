@@ -1,0 +1,17 @@
+# Despliegue de la API en Render (https://render.com) con "New > Blueprint"
+services:
+  - type: web
+    name: bodeguita-api
+    runtime: docker
+    plan: free            # En el plan gratis los datos se reinician al redesplegar/reiniciar (se vuelve a sembrar).
+    healthCheckPath: /api/salud
+    envVars:
+      - key: CORS_ORIGIN
+        sync: false       # URL del cliente, p. ej. https://tuusuario.github.io (sin "/" final)
+      - key: OPENAI_API_KEY
+        sync: false       # Opcional: sin clave el asistente usa reglas locales
+    # Para conservar los datos (plan de pago), descomenta:
+    # disk:
+    #   name: datos
+    #   mountPath: /data
+    #   sizeGB: 1
